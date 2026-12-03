@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ record_type }} Form | STMS{% endblock %}
+
+{% block content %}
+<div class="table-card form-card">
+    <h2 class="section-title">
+        {% if form.instance.pk %}
+            Update
+        {% else %}
+            Add
+        {% endif %}
+        {{ record_type|title }}
+    </h2>
+
+    <form method="post" class="record-form">
+        {% csrf_token %}
+        {{ form|crispy }}
+
+    <div class="form-actions">
+        <button type="submit"
+                class="btn {% if form.instance.pk %}btn-edit{% else %}btn-success{% endif %}">
+            {% if form.instance.pk %}Update{% else %}Add{% endif %} {{ record_type|title }}
+        </button>
+        <a href="{% url cancel_url %}" class="btn btn-cancel">Cancel</a>
+    </div>
+    </form>
+</div>
+{% endblock %}

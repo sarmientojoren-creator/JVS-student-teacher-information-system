@@ -1,0 +1,23 @@
+{% extends "registration/auth_base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Log in | STMS{% endblock %}
+{% block form_heading %}Log in to your account{% endblock %}
+{% block form_description %}Welcome back. Please enter your account details.{% endblock %}
+
+{% block auth_form %}
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    {{ form|crispy }}
+
+    {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    <button type="submit" class="auth-submit">Log in</button>
+</form>
+{% endblock %}
+
+{% block auth_switch %}
+Contact your administrator for an account.
+{% endblock %}

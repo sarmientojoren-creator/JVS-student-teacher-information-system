@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}About | STMS{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">About the project</span>
+    <h1>One system for student and teacher records</h1>
+    <p>
+        STMS is a web-based project for organizing student and teacher
+        information through one consistent interface.
+    </p>
+</section>
+
+<div class="about-card">
+    <h3>Purpose</h3>
+    <p>
+        The system demonstrates complete CRUD operations: authorized
+        users can create, read, update, and delete student and teacher
+        records through the website.
+    </p>
+</div>
+
+<div class="about-grid">
+    <div class="about-card">
+        <h3>Student records</h3>
+        <p>
+            Student records include names, student ID, age, course,
+            email, and year level. The list supports course filtering
+            and pagination.
+        </p>
+    </div>
+
+    <div class="about-card">
+        <h3>Teacher records</h3>
+        <p>
+            Teacher records include names, email, subject, and phone.
+            The teacher list supports subject filtering and pagination.
+        </p>
+    </div>
+</div>
+
+<div class="about-card">
+    <h3>Consistent interface</h3>
+    <p>
+        Both sections share the same navigation, layout, and visual
+        style while keeping their data and Django app code separate.
+    </p>
+</div>
+{% endblock %}

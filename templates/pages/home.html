@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | STMS{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <span class="hero-eyebrow">One organized workspace</span>
+
+    <h1>Student and Teacher Management System</h1>
+
+    <p>
+        Manage student and teacher records in one place. Browse records,
+        filter lists, and keep important information organized.
+    </p>
+
+    <div class="hero-actions">
+        <a href="{% url 'student_list' %}" class="btn btn-primary">
+            View Students
+        </a>
+        <a href="{% url 'teacher_list' %}" class="btn btn-filter">
+            View Teachers
+        </a>
+        <a href="{% url 'about' %}" class="btn btn-clear">
+            About STMS
+        </a>
+    </div>
+</section>
+
+<h2 class="section-title">What you can do</h2>
+<p class="section-subtitle">A simple way to manage both types of records.</p>
+
+<div class="features">
+    <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">🎓</div>
+        <h3>Manage Students</h3>
+        <p>
+            Create, view, update, and delete student records, including
+            course, year level, email, and student ID.
+        </p>
+    </article>
+
+    <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">👩‍🏫</div>
+        <h3>Manage Teachers</h3>
+        <p>
+            Keep teacher names, contact details, and subjects together
+            in an organized list.
+        </p>
+    </article>
+
+    <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">📋</div>
+        <h3>Find Records Easily</h3>
+        <p>
+            Filter student records by course and teacher records by
+            subject, then browse results using pagination.
+        </p>
+    </article>
+</div>
+{% endblock %}

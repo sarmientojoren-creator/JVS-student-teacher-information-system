@@ -1,0 +1,976 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}STMS Account{% endblock %}</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. GLOBAL STYLES
+        ========================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 32px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(
+                    ellipse at 15% 10%,
+                    #f7f0fa 0%,
+                    transparent 40%
+                ),
+                #eee8f3;
+            color: #433b52;
+            font-family: "Poppins", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================
+           2. MAIN AUTHENTICATION CONTAINER
+        ========================================== */
+
+        .auth-shell {
+            position: relative;
+            display: grid;
+            width: min(1080px, 100%);
+            min-height: 620px;
+            grid-template-columns: 54% 46%;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 28px;
+            background: #ffffff;
+            box-shadow:
+                0 30px 80px rgba(63, 43, 76, 0.10),
+                0 4px 14px rgba(63, 43, 76, 0.04);
+        }
+
+        /* ==========================================
+           3. LEFT WELCOME PANEL
+        ========================================== */
+
+        .welcome-panel {
+            position: relative;
+            min-width: 0;
+            overflow: hidden;
+            padding: 38px 46px;
+            isolation: isolate;
+            background: linear-gradient(
+                145deg,
+                #fff1e9 0%,
+                #faedf1 52%,
+                #f5edf8 100%
+            );
+        }
+
+        /* Background glow */
+
+        .welcome-panel::before {
+            position: absolute;
+            z-index: -1;
+            top: -130px;
+            right: -100px;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            filter: blur(35px);
+            content: "";
+        }
+
+        .welcome-panel::after {
+            position: absolute;
+            z-index: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            height: 35%;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(255, 255, 255, 0.06)
+            );
+            pointer-events: none;
+            content: "";
+        }
+
+        /* BRAND */
+
+        .brand {
+            position: relative;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #50435f;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 36px;
+            height: 36px;
+            place-items: center;
+            border: 1px solid rgba(157, 116, 202, 0.12);
+            border-radius: 12px;
+            background: rgba(160, 119, 207, 0.14);
+            color: #9870cc;
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        /* WELCOME TEXT */
+
+        .welcome-copy {
+            position: relative;
+            z-index: 3;
+            max-width: 350px;
+            margin-top: 53px;
+        }
+
+        .welcome-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            color: #9274ac;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .welcome-eyebrow::before {
+            width: 19px;
+            height: 2px;
+            border-radius: 4px;
+            background: #a77ed3;
+            content: "";
+        }
+
+        .welcome-copy h1 {
+            margin: 0 0 12px;
+            color: #493e5a;
+            font-size: clamp(27px, 3vw, 34px);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -1.2px;
+        }
+
+        .welcome-copy p {
+            max-width: 310px;
+            margin: 0;
+            color: #786d83;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        /* ==========================================
+           4. LEFT SIDE ILLUSTRATION
+        ========================================== */
+
+        .welcome-illustration {
+            position: absolute;
+            z-index: 1;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            object-position: center bottom;
+
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 0, 0, 0.20) 13%,
+                rgba(0, 0, 0, 0.75) 30%,
+                #000 48%
+            );
+
+            mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 0, 0, 0.20) 13%,
+                rgba(0, 0, 0, 0.75) 30%,
+                #000 48%
+            );
+
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ==========================================
+           5. FLOATING INFORMATION CARD
+        ========================================== */
+
+        .floating-note {
+            position: absolute;
+            z-index: 4;
+            right: 22px;
+            bottom: 105px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 13px 17px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px rgba(76, 55, 82, 0.10);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .floating-note:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(76, 55, 82, 0.14);
+        }
+
+        .floating-icon {
+            display: grid;
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            place-items: center;
+            border-radius: 11px;
+            background: #eee4f8;
+            color: #9166c5;
+            font-size: 19px;
+        }
+
+        .floating-note strong,
+        .floating-note span {
+            display: block;
+        }
+
+        .floating-note strong {
+            color: #554663;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .floating-note span {
+            margin-top: 3px;
+            color: #93879b;
+            font-size: 9px;
+        }
+
+        /* BOTTOM CAPTION */
+
+        .welcome-caption {
+            position: absolute;
+            z-index: 3;
+            bottom: 23px;
+            left: 46px;
+            color: rgba(80, 67, 95, 0.75);
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.7px;
+        }
+
+        /* ==========================================
+           6. RIGHT AUTHENTICATION PANEL
+        ========================================== */
+
+        .auth-content {
+            display: grid;
+            min-width: 0;
+            place-items: center;
+            padding: 38px;
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    #faf5fc 0%,
+                    transparent 38%
+                ),
+                #ffffff;
+        }
+
+        /* ==========================================
+           7. AUTHENTICATION CARD
+        ========================================== */
+
+        .auth-card {
+            position: relative;
+            display: flex;
+            width: min(390px, 100%);
+            min-height: 510px;
+            flex-direction: column;
+            padding: 42px 39px 30px;
+            border: 1px solid #eee8f1;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 20px 50px rgba(69, 49, 80, 0.07),
+                0 2px 8px rgba(69, 49, 80, 0.025);
+        }
+
+        /* TOP CARD ACCENT */
+
+        .auth-card::before {
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            width: 65px;
+            height: 3px;
+            border-radius: 0 0 5px 5px;
+            background: linear-gradient(
+                90deg,
+                #c1a1e4,
+                #8960c3
+            );
+            content: "";
+            transform: translateX(-50%);
+        }
+
+        /* SECURE ACCESS BADGE */
+
+        .auth-badge {
+            display: flex;
+            width: fit-content;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 18px;
+            padding: 7px 12px;
+            border: 1px solid #eee5f5;
+            border-radius: 30px;
+            background: #faf6fd;
+            color: #8967ad;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8ec7a0;
+            box-shadow: 0 0 0 3px #e8f5eb;
+        }
+
+        /* CARD HEADING */
+
+        .auth-card h2 {
+            margin: 0 0 8px;
+            color: #483f56;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: -0.6px;
+            text-align: center;
+        }
+
+        .auth-description {
+            margin: 0 0 30px;
+            color: #928798;
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* ==========================================
+           8. FORM STYLING
+        ========================================== */
+
+        .auth-form {
+            width: 100%;
+        }
+
+        .auth-form p {
+            margin: 0 0 18px;
+        }
+
+        .auth-form .mb-3 {
+            margin-bottom: 18px;
+        }
+
+        .auth-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5b5267;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* INPUT FIELDS */
+
+        .auth-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+        .auth-form .form-control,
+        .auth-form select,
+        .auth-form textarea {
+            display: block;
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 15px;
+            border: 1px solid #e9e2ed;
+            border-radius: 12px;
+            outline: none;
+            background: #fbf9fc;
+            color: #51475e;
+            font-family: inherit;
+            font-size: 12px;
+            transition:
+                border-color 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .auth-form input::placeholder,
+        .auth-form textarea::placeholder {
+            color: #aaa1b2;
+        }
+
+        /* USERNAME ICON */
+
+        .auth-form input[name="username"],
+        .auth-form input[id$="username"] {
+            padding-left: 45px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239770c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 21v-2a7 7 0 0 1 14 0v2'/%3E%3C/svg%3E"),
+                linear-gradient(#f0e8f8, #f0e8f8);
+            background-repeat: no-repeat;
+            background-size: 17px 17px, 28px 28px;
+            background-position: 13px center, 8px center;
+        }
+
+        /* EMAIL ICON */
+
+        .auth-form input[type="email"],
+        .auth-form input[name*="email"] {
+            padding-left: 45px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239770c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E"),
+                linear-gradient(#f0e8f8, #f0e8f8);
+            background-repeat: no-repeat;
+            background-size: 17px 17px, 28px 28px;
+            background-position: 13px center, 8px center;
+        }
+
+        /* PASSWORD ICON */
+
+        .auth-form input[type="password"] {
+            padding-left: 45px;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%239770c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"),
+                linear-gradient(#f0e8f8, #f0e8f8);
+            background-repeat: no-repeat;
+            background-size: 17px 17px, 28px 28px;
+            background-position: 13px center, 8px center;
+        }
+
+        /* INPUT FOCUS */
+
+        .auth-form input:focus,
+        .auth-form select:focus,
+        .auth-form textarea:focus {
+            border-color: #a47bd2;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(164, 123, 210, 0.12);
+            outline: none;
+        }
+
+        /* AUTOFILL */
+
+        .auth-form input:-webkit-autofill,
+        .auth-form input:-webkit-autofill:hover,
+        .auth-form input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #514960;
+            -webkit-box-shadow: 0 0 0 1000px #fbf9fc inset;
+            transition: background-color 9999s ease-out;
+        }
+
+        /* CHECKBOX AND RADIO */
+
+        .auth-form input[type="checkbox"],
+        .auth-form input[type="radio"] {
+            width: auto;
+            min-height: auto;
+            accent-color: #9167c8;
+        }
+
+        /* LOGIN ERROR MESSAGE */
+        .auth-card ul,
+        .auth-card .errorlist {
+            display: block !important;
+            width: 100% !important;
+            margin: 0 0 14px !important;
+            padding: 11px 13px !important;
+            border: 1px solid #f1c8cf;
+            border-left: 4px solid #d65c72;
+            border-radius: 10px;
+            background: #fff5f6;
+            color: #a94357;
+            font-family: inherit;
+            font-size: 11px !important;
+            font-weight: 500;
+            line-height: 1.5;
+            list-style: none !important;
+        }
+
+        .auth-card ul li,
+        .auth-card .errorlist li {
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+        }
+
+        .auth-card ul li::marker,
+        .auth-card .errorlist li::marker {
+            content: "";
+        }
+
+        .auth-form .invalid-feedback {
+            display: block;
+            margin: 6px 0 0;
+            color: #a94357;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           9. LOGIN BUTTON
+        ========================================== */
+
+        .auth-submit {
+            display: flex;
+            width: 100%;
+            min-height: 49px;
+            align-items: center;
+            justify-content: center;
+            margin-top: 8px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(
+                115deg,
+                #a982d4,
+                #8f65c8
+            );
+            box-shadow: 0 6px 15px rgba(143, 101, 200, 0.19);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .auth-submit:hover {
+            background: linear-gradient(
+                115deg,
+                #9870cd,
+                #7950b5
+            );
+            box-shadow: 0 9px 20px rgba(143, 101, 200, 0.27);
+            transform: translateY(-2px);
+        }
+
+        .auth-submit:active {
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           10. SECURITY INFORMATION
+        ========================================== */
+
+        .auth-security {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-top: 20px;
+            padding: 13px;
+            border: 1px solid #eee8f4;
+            border-radius: 12px;
+            background: linear-gradient(
+                120deg,
+                #fbf8fe,
+                #fffafc
+            );
+        }
+
+        .security-icon {
+            display: grid;
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+            place-items: center;
+            border-radius: 9px;
+            background: #eee6f8;
+            color: #9167c5;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .auth-security strong,
+        .auth-security span {
+            display: block;
+        }
+
+        .auth-security strong {
+            color: #665573;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .auth-security span {
+            margin-top: 3px;
+            color: #9a91a1;
+            font-size: 8px;
+        }
+
+        /* ==========================================
+           11. OPTIONAL SOCIAL LOGIN
+        ========================================== */
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 22px 0 17px;
+            color: #93899c;
+            font-size: 10px;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            height: 1px;
+            flex: 1;
+            background: #eee8f0;
+            content: "";
+        }
+
+        .social-button {
+            display: flex;
+            width: 100%;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-bottom: 10px;
+            border: 1px solid #ebe5ef;
+            border-radius: 11px;
+            background: #ffffff;
+            color: #554c61;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-button:hover {
+            border-color: #c8b2df;
+            background: #fcf9ff;
+        }
+
+        /* ==========================================
+           12. FOOTER AND LINKS
+        ========================================== */
+
+        .auth-switch {
+            margin: auto 0 0;
+            padding-top: 23px;
+            color: #898092;
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .auth-switch a,
+        .auth-form a {
+            color: #9168c6;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .auth-switch a:hover,
+        .auth-form a:hover {
+            color: #7048a7;
+            text-decoration: underline;
+        }
+
+        /* ==========================================
+           13. RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 760px) {
+
+            body {
+                padding: 18px;
+            }
+
+            .auth-shell {
+                width: min(460px, 100%);
+                min-height: 0;
+                height: auto;
+                grid-template-columns: 1fr;
+                border-radius: 22px;
+            }
+
+            .welcome-panel {
+                min-height: 335px;
+                padding: 25px 27px;
+            }
+
+            .welcome-copy {
+                max-width: 75%;
+                margin-top: 32px;
+            }
+
+            .welcome-copy h1 {
+                font-size: 27px;
+            }
+
+            .welcome-copy p {
+                font-size: 11px;
+            }
+
+            .welcome-illustration {
+                height: 67%;
+                object-position: center bottom;
+            }
+
+            .floating-note {
+                right: 12px;
+                bottom: 25px;
+                padding: 10px;
+            }
+
+            .floating-note strong {
+                font-size: 9px;
+            }
+
+            .floating-note span {
+                font-size: 8px;
+            }
+
+            .welcome-caption {
+                display: none;
+            }
+
+            .auth-content {
+                padding: 26px 18px 30px;
+            }
+
+            .auth-card {
+                width: min(390px, 100%);
+                min-height: 500px;
+                padding: 37px 29px 27px;
+            }
+        }
+
+        @media (max-width: 390px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .welcome-panel {
+                min-height: 300px;
+                padding: 22px;
+            }
+
+            .welcome-copy {
+                max-width: 80%;
+                margin-top: 27px;
+            }
+
+            .welcome-copy h1 {
+                font-size: 24px;
+            }
+
+            .welcome-illustration {
+                height: 65%;
+            }
+
+            .floating-note {
+                right: 10px;
+                bottom: 18px;
+            }
+
+            .auth-card {
+                padding-right: 23px;
+                padding-left: 23px;
+            }
+        }
+
+        /* ==========================================
+           14. SHORT SCREEN ADJUSTMENT
+        ========================================== */
+
+        @media (max-height: 700px) and (min-width: 761px) {
+
+            body {
+                padding-top: 16px;
+                padding-bottom: 16px;
+            }
+
+            .auth-shell {
+                min-height: 0;
+                height: calc(100vh - 32px);
+            }
+
+            .welcome-panel {
+                padding-top: 28px;
+            }
+
+            .welcome-copy {
+                margin-top: 35px;
+            }
+
+            .auth-card {
+                min-height: 450px;
+                padding-top: 30px;
+                padding-bottom: 23px;
+            }
+        }
+
+        
+    </style>
+</head>
+
+<body>
+
+    <main class="auth-shell">
+
+        <!-- =====================================
+             LEFT WELCOME SECTION
+        ====================================== -->
+
+        <section class="welcome-panel">
+
+            <!-- BRAND -->
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">✿</span>
+                <span>STMS</span>
+            </div>
+
+            <!-- WELCOME CONTENT -->
+            <div class="welcome-copy">
+
+                <div class="welcome-eyebrow">
+                    STUDENT AND TEACHER MANAGEMENT SYSTEM
+                </div>
+
+                <h1>
+                    {% block welcome_heading %}
+                        Welcome back! ✨
+                    {% endblock %}
+                </h1>
+
+                <p>
+                    {% block welcome_text %}
+                        Log in to continue your journey and manage student and teacher records.
+                    {% endblock %}
+                </p>
+
+            </div>
+
+            <!-- LEFT ILLUSTRATION -->
+            <img
+                class="welcome-illustration"
+                src="{% static 'images/bloomly-left-illustration.png' %}"
+                alt=""
+                aria-hidden="true"
+            >
+
+            <!-- FLOATING INFORMATION CARD -->
+            <div class="floating-note">
+
+                <div class="floating-icon">✦</div>
+
+                <div>
+                    <strong>Your campus, connected.</strong>
+                    <span>Everything in one workspace</span>
+                </div>
+
+            </div>
+
+            <!-- BOTTOM CAPTION -->
+            <div class="welcome-caption">
+                A SMARTER WAY TO MANAGE YOUR CAMPUS
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RIGHT AUTHENTICATION SECTION
+        ====================================== -->
+
+        <section class="auth-content">
+
+            <div class="auth-card">
+
+                <!-- SECURE ACCESS LABEL -->
+                <div class="auth-badge">
+                    <span class="status-dot"></span>
+                    SECURE CAMPUS ACCESS
+                </div>
+
+                <!-- FORM HEADING -->
+                <h2>
+                    {% block form_heading %}
+                        Log in to your account
+                    {% endblock %}
+                </h2>
+
+                <!-- FORM DESCRIPTION -->
+                <p class="auth-description">
+                    {% block form_description %}
+                        Welcome back. Please enter your account details.
+                    {% endblock %}
+                </p>
+
+                <!-- DJANGO LOGIN / REGISTER FORM -->
+                {% block auth_form %}{% endblock %}
+
+                <!-- SECURITY INFORMATION -->
+                <div class="auth-security">
+
+                    <div class="security-icon">✓</div>
+
+                    <div>
+                        <strong>Your account is protected</strong>
+                        <span>Secure access for authorized users only.</span>
+                    </div>
+
+                </div>
+
+                <!-- OPTIONAL EXTRA CONTENT -->
+                {% block auth_extra %}{% endblock %}
+
+                <!-- FOOTER -->
+                <p class="auth-switch">
+                    {% block auth_switch %}{% endblock %}
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
