@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: student-teacher-information-system
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: gunicorn student_information_system.wsgi:application
