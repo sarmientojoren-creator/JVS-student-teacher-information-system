@@ -10,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================
@@ -1536,6 +1536,204 @@
                 animation-duration: .01ms !important;
             }
         }
+        /* Industrial management theme */
+        :root {
+            --primary: #3f78a8;
+            --primary-dark: #2d5d82;
+            --primary-light: #e9f0f5;
+            --primary-soft: #f2f5f7;
+            --ink: #20262b;
+            --muted: #69747c;
+            --page: #e9edef;
+            --surface: #fdfdfc;
+            --border: #ccd3d6;
+            --success: #477a62;
+            --warning: #b67a32;
+            --danger: #a84d4d;
+            --info: #3f78a8;
+            --shadow-sm: 0 2px 8px rgba(18, 24, 27, .06);
+            --shadow: 0 10px 24px rgba(18, 24, 27, .09);
+            --shadow-lg: 0 18px 40px rgba(18, 24, 27, .14);
+            --radius: 5px;
+        }
+
+        body {
+            background: var(--page);
+            background-image:
+                linear-gradient(rgba(48, 60, 66, .025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(48, 60, 66, .025) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: var(--ink);
+            font-family: "Inter", sans-serif;
+        }
+
+        h1, h2, h3, .brand-copy strong, .topbar-title {
+            font-family: "Barlow Condensed", "Inter", sans-serif;
+        }
+
+        .app-shell {
+            grid-template-columns: 230px minmax(0, 1fr);
+        }
+
+        .sidebar {
+            border-right: 1px solid #30393e;
+            background: #1e262b;
+            color: #dce3e6;
+            padding: 22px 14px 16px;
+        }
+
+        .brand { color: #ffffff; padding: 3px 8px 27px; }
+        .brand-mark {
+            border-radius: 3px;
+            background: #4b7fa4;
+            box-shadow: none;
+            font-family: "Barlow Condensed", sans-serif;
+            letter-spacing: 1px;
+        }
+        .brand-copy strong { color: #ffffff; font-size: 22px; letter-spacing: 1.5px; }
+        .brand-copy small { color: #96a2a8; max-width: 170px; }
+        .sidebar-label { color: #748188; }
+        .sidebar-nav a { border-radius: 3px; color: #adb8bd; }
+        .sidebar-nav a:hover { background: #29343a; color: #ffffff; transform: none; }
+        .sidebar-nav a.active {
+            background: #35464f;
+            color: #ffffff;
+            box-shadow: none;
+        }
+        .sidebar-nav a.active::before {
+            width: 3px;
+            border-radius: 0;
+            background: #6b9dbf;
+        }
+        .sidebar-nav a.active .nav-icon,
+        .sidebar-nav a:hover .nav-icon {
+            background: transparent;
+            color: #89b3ce;
+        }
+        .nav-icon { border-radius: 3px; }
+        .sidebar-info {
+            border: 1px solid #36434a;
+            border-radius: 3px;
+            background: #252f34;
+        }
+        .sidebar-info strong { color: #dfe5e7; }
+        .sidebar-info p { color: #91a0a6; }
+
+        .topbar {
+            height: 72px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(253, 253, 252, .96);
+        }
+        .topbar-heading { border-left: 1px solid var(--border); }
+        .topbar-eyebrow { color: #71808a; }
+        .topbar-title { color: #263038; font-size: 18px; font-weight: 700; letter-spacing: .2px; }
+        .sidebar-toggle { border: 1px solid var(--border); border-radius: 3px; background: #ffffff; }
+        .profile-chip { border: 1px solid var(--border); border-radius: 3px; }
+        .profile-avatar { border-radius: 3px; background: #3f78a8; }
+        .profile-dropdown { border: 1px solid var(--border); border-radius: 4px; }
+
+        .page-container { background: transparent; }
+        .hero {
+            min-height: 280px;
+            border: 1px solid #bac4c8;
+            border-left: 5px solid #4b7fa4;
+            border-radius: 4px;
+            background:
+                linear-gradient(120deg, rgba(255,255,255,.96) 0%, rgba(245,248,249,.96) 70%),
+                repeating-linear-gradient(135deg, transparent 0 10px, rgba(63,120,168,.04) 10px 11px);
+            box-shadow: var(--shadow);
+        }
+        .hero::after { background: radial-gradient(circle, rgba(63,120,168,.13), transparent 70%); }
+        .hero-eyebrow {
+            border: 1px solid #ccd6da;
+            border-radius: 2px;
+            background: #edf2f4;
+            color: #52636d;
+            letter-spacing: 1.8px;
+        }
+        .hero h1 {
+            max-width: 700px;
+            color: #20282d;
+            font-size: 48px;
+            letter-spacing: -.5px;
+            line-height: .98;
+        }
+        .hero p { color: #65727a; max-width: 610px; }
+        .section-title {
+            color: #252e33;
+            font-size: 24px;
+            letter-spacing: .1px;
+            text-transform: uppercase;
+        }
+        .section-subtitle { color: #758087; }
+
+        .feature-card, .table-card, .about-card, .form-card {
+            border: 1px solid #cbd4d7;
+            border-radius: 4px;
+            box-shadow: var(--shadow-sm);
+        }
+        .feature-card { border-top: 3px solid #4b7fa4; }
+        .feature-card::before { display: none; }
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid #b7c6cd;
+            border-radius: 3px;
+            background: #edf3f6;
+            color: transparent;
+        }
+        .feature-card:nth-child(1) .feature-icon::before { content: "01"; color: #3f78a8; }
+        .feature-card:nth-child(2) .feature-icon::before { content: "02"; color: #3f78a8; }
+        .feature-card:nth-child(3) .feature-icon::before { content: "03"; color: #3f78a8; }
+        .feature-icon::before { font-family: "Barlow Condensed", sans-serif; font-size: 16px; font-weight: 700; }
+        .feature-card h3, .about-card h3 { color: #29343a; }
+        .feature-card p, .about-card p { color: #6d787f; }
+
+        .student-header h2 {
+            color: #252e33;
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 30px;
+            text-transform: uppercase;
+        }
+        .student-header p { color: #748087; }
+
+        .btn {
+            border-radius: 3px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            text-transform: uppercase;
+        }
+        .btn-primary { border: 1px solid #315f80; background: #3f78a8; box-shadow: none; }
+        .btn-primary:hover { background: #315f80; }
+        .btn-filter { border: 1px solid #b7c2c7; background: #edf2f4; color: #46545b; }
+        .btn-clear { border: 1px solid #c8d0d3; background: #ffffff; color: #647178; }
+        .btn-edit { background: #edf3f6; color: #3f6f8e; }
+        .btn-success { background: #477a62; color: #ffffff; }
+        .btn-cancel { border: 1px solid #c7ced1; background: #ffffff; color: #657178; }
+
+        .list-toolbar { border-bottom: 1px solid #d3dadc; background: #f7f9f9; }
+        .search-field, .list-filters select {
+            border: 1px solid #bdc8cc;
+            border-radius: 3px;
+            background: #ffffff;
+        }
+        table thead { background: #edf1f2; }
+        table th { color: #59666d; text-transform: uppercase; letter-spacing: .7px; }
+        table td { border-bottom: 1px solid #edf0f1; }
+        table tbody tr:hover { background: #f5f8f9; }
+        .student-name { color: #26343b; }
+        .icon-action { border-radius: 3px; }
+        .record-total { color: #69767d; }
+
+        .messages-container { border-radius: 3px; }
+        .success-message { border-left: 4px solid #477a62; }
+        footer { border-top: 1px solid var(--border); color: #7e898f; }
+
+        @media (max-width: 850px) {
+            .app-shell { grid-template-columns: minmax(0, 1fr); }
+            .sidebar { border-right: 0; }
+        }
+
     </style>
 </head>
 

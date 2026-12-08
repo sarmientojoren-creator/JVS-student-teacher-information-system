@@ -11,7 +11,7 @@
     <!-- GOOGLE FONT -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* ==========================================
@@ -847,6 +847,113 @@
         }
 
         
+        /* Industrial management authentication theme */
+        body {
+            background:
+                linear-gradient(rgba(48, 60, 66, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(48, 60, 66, .035) 1px, transparent 1px),
+                #dde3e5;
+            background-size: 32px 32px;
+            color: #273138;
+            font-family: "Inter", sans-serif;
+        }
+        .auth-shell {
+            border: 1px solid #abb7bc;
+            border-radius: 5px;
+            box-shadow: 0 24px 60px rgba(26, 34, 38, .18);
+        }
+        .welcome-panel {
+            background:
+                linear-gradient(145deg, rgba(34, 44, 49, .96), rgba(23, 31, 35, .98)),
+                #20282c;
+            color: #eef3f4;
+        }
+        .welcome-panel::before { background: rgba(91, 137, 166, .10); }
+        .welcome-panel::after { background: linear-gradient(to bottom, transparent, rgba(0,0,0,.16)); }
+        .brand { color: #ffffff; }
+        .brand-mark {
+            border: 1px solid #769db4;
+            border-radius: 3px;
+            background: #3f78a8;
+            color: #ffffff;
+            font-family: "Barlow Condensed", sans-serif;
+        }
+        .welcome-eyebrow {
+            border: 1px solid #52636b;
+            border-radius: 2px;
+            background: rgba(255,255,255,.04);
+            color: #aebbc1;
+        }
+        .welcome-copy h1 {
+            color: #ffffff;
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 58px;
+            line-height: .95;
+            text-transform: uppercase;
+        }
+        .welcome-copy p { color: #b8c2c6; }
+        .welcome-illustration {
+            opacity: .12;
+            filter: grayscale(1) contrast(1.2);
+        }
+        .floating-note {
+            border: 1px solid #53636a;
+            border-radius: 3px;
+            background: rgba(34, 44, 49, .94);
+            color: #edf2f3;
+        }
+        .floating-icon { border-radius: 2px; background: #3f78a8; }
+        .floating-note span { color: #9dacb2; }
+        .welcome-caption { color: #839298; }
+        .auth-content { background: #fdfdfc; }
+        .auth-card { background: transparent; }
+        .auth-badge {
+            border: 1px solid #ccd5d8;
+            border-radius: 2px;
+            background: #f1f4f5;
+            color: #617079;
+        }
+        .status-dot { background: #477a62; }
+        .auth-card h2 {
+            color: #263137;
+            font-family: "Barlow Condensed", sans-serif;
+            font-size: 36px;
+            text-transform: uppercase;
+        }
+        .auth-description { color: #738087; }
+        .auth-form input,
+        .auth-form select,
+        .auth-form textarea,
+        .auth-form .form-control {
+            border: 1px solid #bdc7cb;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #263137;
+        }
+        .auth-form input:focus,
+        .auth-form select:focus,
+        .auth-form textarea:focus {
+            border-color: #3f78a8;
+            box-shadow: 0 0 0 3px rgba(63, 120, 168, .12);
+        }
+        .auth-submit {
+            border: 1px solid #315f80;
+            border-radius: 3px;
+            background: #3f78a8;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .auth-submit:hover { background: #315f80; }
+        .auth-security {
+            border: 1px solid #d3dadd;
+            border-radius: 3px;
+            background: #f4f6f6;
+        }
+        .security-icon { border-radius: 2px; background: #477a62; }
+        .auth-security strong { color: #4d5b61; }
+        .auth-security span, .auth-switch { color: #7b878c; }
+
     </style>
 </head>
 

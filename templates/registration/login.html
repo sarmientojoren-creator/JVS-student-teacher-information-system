@@ -2,8 +2,10 @@
 {% load crispy_forms_tags %}
 
 {% block title %}Log in | STMS{% endblock %}
-{% block form_heading %}Log in to your account{% endblock %}
-{% block form_description %}Welcome back. Please enter your account details.{% endblock %}
+{% block welcome_heading %}Authorized Access{% endblock %}
+{% block welcome_text %}Manage campus records through a secure, centralized command workspace.{% endblock %}
+{% block form_heading %}Sign in{% endblock %}
+{% block form_description %}Enter your account credentials to continue.{% endblock %}
 
 {% block auth_form %}
 <form method="post" class="auth-form">
